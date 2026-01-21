@@ -165,7 +165,7 @@ Congrats! If all has gone well, you should now have three things in your `output
 
 ### Update `detroit-volume-extents`
 
-> ![WARNING]
+> [!DANGER]
 > In this step, we are automating the process of creating a new feature in the main `detroit-volume-extents.geojson` file inside this repository. It's automated through a pretty exact mimicry of what a person would do to update this file: that is, the script is going, "Okay, duplicate the most recent feature by copy-paste, then update the geometry to match the `plates` file of the atlas we're currently processing, then update each of the properties according to the metadata that's publicly exposed on the Library of Congress website.
 > 
 > That said, it is really playing with live ammo. I recommend running it first with somebody who knows what they are doing, just so you can see how it's supposed to work. If you ever need to undo or roll back a change that happens in this step, you should be able to do so by opening GitHub Desktop and discarding changes to the `detroit-volume-extents.geojson` file.
