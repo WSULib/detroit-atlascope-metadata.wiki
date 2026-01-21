@@ -89,7 +89,7 @@ sudo chmod a+x local/path/to/detroit-atlascope-metadata/atlascope/atlascopify/at
 
 Once all the dependencies are installed, this script should basically run reproducibly and with minimal edits to the code itself. There's just one locally-specific path variable that you will need to set before running it. To do so, simply update this path with the location of `detroit-volume-extents.geojson` on your computer:
 
-<img width="1249" height="370" alt="geojson-path" src="https://github.com/user-attachments/assets/e0a503f9-e333-4b28-b1fa-f9ec4f8058d6" />
+<img width="100%" alt="geojson-path" src="https://github.com/user-attachments/assets/e0a503f9-e333-4b28-b1fa-f9ec4f8058d6" />
 
 Before running the script, you should also pick a place on your machine where you're processing atlas layers. This place **must** be outside of a version-controlled git repository, because you'll be saving and storing many gigabytes of spatial data.
 
@@ -138,11 +138,11 @@ Now, the script is:
 
 At this point, you could open your file Finder and peek at what's happened:
 
-<img width="1032" height="548" alt="Screenshot 2026-01-21 at 4 08 34 PM" src="https://github.com/user-attachments/assets/54cb8a81-5772-40d5-9e1e-a56f9d77330b" />
+<img width="100%" alt="Screenshot 2026-01-21 at 4 08 34 PM" src="https://github.com/user-attachments/assets/54cb8a81-5772-40d5-9e1e-a56f9d77330b" />
 
 You could even try pasting some of the GeoJSON files into a tool like [geojson.io](https://geojson.io/#map=2/0/20), just to provisionally confirm that stuff is looking correct. It is for me!
 
-<img width="1438" height="686" alt="it-works" src="https://github.com/user-attachments/assets/3e490466-3e9f-4cbb-81d1-1be06d3af7e3" />
+<img width="100%" alt="it-works" src="https://github.com/user-attachments/assets/3e490466-3e9f-4cbb-81d1-1be06d3af7e3" />
 
 ### Create XYZ
 
@@ -178,11 +178,11 @@ It will be over in a couple of seconds, but this very important part of the scri
 
 Let's inspect this. In a text editor like VS Code, open the `detroit-volume-extents.geojson` file. You should see something like this:
 
-<img width="1423" height="932" alt="extents-one-line" src="https://github.com/user-attachments/assets/aaf5f1b1-50cb-4d57-abb0-c1de10f9eaf3" />
+<img width="100%" alt="extents-one-line" src="https://github.com/user-attachments/assets/aaf5f1b1-50cb-4d57-abb0-c1de10f9eaf3" />
 
 If you do `option+shift+f`, this should pretty print the JSON. Scroll to the top, and you should see that a new `feature` has been added to this file, with a bunch of values that include `sanborn03985_052`: hey, that's the atlas we are processing!! Woohoo!
 
-<img width="1423" height="932" alt="extents-pretty" src="https://github.com/user-attachments/assets/6a04de36-db18-41d8-b3da-318f8afba0d0" />
+<img width="100%" alt="extents-pretty" src="https://github.com/user-attachments/assets/6a04de36-db18-41d8-b3da-318f8afba0d0" />
 
 Try dropping this GeoJSON into [geojson.io](https://geojson.io/#map=11.64/42.3778/-83.0173). You should get a nicely formatted, cleanly dissolved multifeature multipolygon containing all of the atlases that previously existed in Atlascope Detroit, plus the one you are currently processing.
 
@@ -191,7 +191,7 @@ Try dropping this GeoJSON into [geojson.io](https://geojson.io/#map=11.64/42.377
 
 Once you feel good about this GeoJSON file, you can commit it to the metadata repository. I suggest including a clear description of what was changed in case you have to go roll anything back:
 
-<img width="1072" height="772" alt="github-desktop-commit" src="https://github.com/user-attachments/assets/929dfc42-8a2e-4d5a-baed-c65555e1804b" />
+<img width="100%" alt="github-desktop-commit" src="https://github.com/user-attachments/assets/929dfc42-8a2e-4d5a-baed-c65555e1804b" />
 
 ### Step 2: Ship to production
 
@@ -256,11 +256,11 @@ All that's left is post-processing and shipping spatial metadata. And this one i
 
 This step happens entirely in a GitHub action. Click the "Actions" tab of this repository, then click the "write-detroit-volume-extents.geojson to production on Wasabi" action:
 
-<img width="975" height="579" alt="extents-to-production" src="https://github.com/user-attachments/assets/a5e39607-e46d-478a-aa2c-939d1baec65d" />
+<img width="100%" alt="extents-to-production" src="https://github.com/user-attachments/assets/a5e39607-e46d-478a-aa2c-939d1baec65d" />
 
 Once you do that, this little "Run Workflow" button should appear on the right-hand side of the screen. Click it until you can click the green button! I don't know why you have to click so many buttons in weird ways to do this.
 
-<img width="1090" height="372" alt="run-workflow" src="https://github.com/user-attachments/assets/0c082508-7d9a-4f07-a134-12be462230df" />
+<img width="100%" alt="run-workflow" src="https://github.com/user-attachments/assets/0c082508-7d9a-4f07-a134-12be462230df" />
 
 You can refresh the page to see how the workflow is progressing. Basically, it is 1) installing a bunch of dependencies in a virtual GitHub machine, 2) processing the spatial metadata that you just committed to the GitHub repo into more efficient formats (e.g., we turn a bunch of GeoJSON files into more lightweight, topologically optimized TopoJSON files), and 3) uploading all that stuff to Wasabi.
 
@@ -268,7 +268,7 @@ You can refresh the page to see how the workflow is progressing. Basically, it i
 
 To check if it all worked, go to the Atlascope Detroit staging site at <https://atlascope-detroit-staging.netlify.app> and see for yourself. Looks good to me; when I started this whole process, there were two atlases..... and now there are three! Woohoooooo!!!!
 
-<img width="1207" height="614" alt="three" src="https://github.com/user-attachments/assets/59f9d90a-3da3-472f-a7be-617c11cb329f" />
+<img width="100%" alt="three" src="https://github.com/user-attachments/assets/59f9d90a-3da3-472f-a7be-617c11cb329f" />
 
 Happy Atlascopifying!
 
