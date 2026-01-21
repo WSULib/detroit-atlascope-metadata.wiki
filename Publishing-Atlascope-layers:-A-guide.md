@@ -1,5 +1,8 @@
 # Publishing Atlascope layers: A guide
 
+> [!WARNING]
+> This entire guide assumes you're using a Mac. Sorry! If you are on Windows, all of this will be transferable, but you'll just have to look up the corresponding commands.
+
 This guide walks you through the process of processing and publishing new layers to Atlascope Detroit. It assumes you have already georeferenced an atlas using [OldInsuranceMaps.net](https://oldinsurancemaps.net/).
 
 Here are the key steps involved in processing and publishing a new Atlascope layer:
@@ -76,9 +79,68 @@ This should install the necessary packages inside of your `atlas` environment.
 Finally, since we want to be able to run this script from anywhere on our machine without typing the whole path to the script every time we use it, go ahead and do ([from this StackOverflow post](https://stackoverflow.com/questions/4718071/how-can-i-run-my-python-script-from-the-terminal-in-mac-os-x-without-having-to-t)):
 
 ```bash
-sudo chmod a+x path/to/this/detroit-atlascope-metadata/atlascope/atlascopify/atlascopify-detroit.py
+sudo chmod a+x local/path/to/detroit-atlascope-metadata/atlascope/atlascopify/atlascopify-detroit.py
 ```
 
 ## Step 1: Run the script
 
-Now let's run th
+> [!NOTE]
+> For this part of the tutorial, we'll use [this Sanborn atlas](https://oldinsurancemaps.net/map/sanborn03985_052).
+
+Once all the dependencies are installed, this script should basically run reproducibly and with minimal edits to the code itself. There's just one locally-specific path variable that you will need to set before running it. To do so, simply update this path with the location of `detroit-volume-extents.geojson` on your computer:
+
+<img width="1249" height="370" alt="geojson-path" src="https://github.com/user-attachments/assets/e0a503f9-e333-4b28-b1fa-f9ec4f8058d6" />
+
+Before running the script, you should also pick a place on your machine where you're processing atlas layers. This place **must** be outside of a version-controlled git repository, because you'll be saving and storing many gigabytes of spatial data.
+
+From your terminal, navigate to that place and make a new directory called something like `detroit` or `atlases` or `processing-detroit-atlases` or some such.
+
+Then, inside *that* directory, make a new directory with the unique ID of the atlas you are processing. We're going to be processing a Sanborn atlas, Vol. 3, 1950, which has an ID from the Library of Congress of `sanborn03985_052`.
+
+### Step 1a: Download COG
+
+![mkdir-sanborn](https://github.com/user-attachments/assets/091324fa-1a07-4841-9655-59216f72b4e7)
+
+Now, you're ready to---in the parlance of `atlascopify-detroit.py`---"rip it." (`[rip_it](https://github.com/WSULib/detroit-atlascope-metadata/blob/77699137f102acd5a6a99066bd25e1d8d9183578/atlascope/atlascopify/atlascopify-detroit.py#L50)` is the name of the function that kicks everything off in `atlascopify-detroit.py`, but substantively, we are downloading a cloud-optimized GeoTIFF.)
+
+From inside the `processing` directory (for me, it's called `detroit`), do:
+
+```bash
+atlascopify-detroit.py --identifier sanborn03985_052
+```
+
+Here, we pass the `--identifier` [switch](https://en.wikipedia.org/wiki/Command-line_interface#Command-line_option) with a value of the ID of the atlas we are processing. You could also do `atlascopify-detroit.py -i sanborn03985_052` and get the same result:
+
+![atlascopify-step-01](https://github.com/user-attachments/assets/74eb0d30-08dd-4648-8f12-dbd501c8f7d8)
+
+In this first step, we are doing a few important things:
+
+1. Creating a directory structure for processing the atlas; specifically, we make
+  1. an `output/` directory, which contains everything we will ship to Wasabi
+  2. a `tmp/` directory, which contains stuff that is generated during processing, but does not need to be shipped to Wasabi
+2. Downloading the cloud-optimized GeoTIFF (COG) from OldInsuranceMaps.net
+3. Creating a boilerplate `tileset.json` file (which we'll automatically populate with atlas-specific metadata in a later step)
+
+Nice! All this happens automatically. It might take a few minutes to grab the COG.
+
+### Step 2: Process extents
+
+Once that's grabbed, you'll be prompted to proceed to the next step called `processExtents`, which you can do by typing "y" and then pressing the `enter` key:
+
+![atlascopify-step-02](https://github.com/user-attachments/assets/a09119bb-2f70-4c92-afac-af8ffce2cbd1)
+
+Now, the script is:
+
+1. Requesting the atlas' georeference annotation from OldInsuranceMaps.net (e.g., [this data](https://oldinsurancemaps.net/iiif/mosaic/sanborn03985_052/graphic-map-of-volumes/?trim=true))
+2. Using the Allmaps CLI to transform the resource coordinates of that georeference annotation into a GeoJSON (very cool that we can do this, thanks Bert, thanks Adam)
+3. Doing some light cleaning of the GeoJSON and creating some derivative files that will be used to update the canonical `detroit-volume-extents.geojson` later on
+4. Updating the `tileset.json` file with appropriate metadata
+
+At this point, you might open your file Finder and peek at what's happened:
+
+<img width="1032" height="548" alt="Screenshot 2026-01-21 at 4 08 34 PM" src="https://github.com/user-attachments/assets/54cb8a81-5772-40d5-9e1e-a56f9d77330b" />
+
+You could even try pasting some of the GeoJSON files into a tool like [geojson.io](https://geojson.io/#map=2/0/20), just to provisionally confirm that stuff is looking correct. It is for me!
+
+<img width="1438" height="686" alt="it-works" src="https://github.com/user-attachments/assets/3e490466-3e9f-4cbb-81d1-1be06d3af7e3" />
+
