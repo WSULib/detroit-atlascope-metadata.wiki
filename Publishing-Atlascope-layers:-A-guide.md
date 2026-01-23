@@ -97,11 +97,11 @@ From your terminal, navigate to that place and make a new directory called somet
 
 Then, inside *that* directory, make a new directory with the unique ID of the atlas you are processing. We're going to be processing a Sanborn atlas, Vol. 3, 1950, which has an ID from the Library of Congress of `sanborn03985_052`.
 
-### Step 1a: Download COG
+### Download COG
 
 ![mkdir-sanborn](https://github.com/user-attachments/assets/091324fa-1a07-4841-9655-59216f72b4e7)
 
-Now, you're ready to---in the parlance of `atlascopify-detroit.py`---"rip it." (`[rip_it](https://github.com/WSULib/detroit-atlascope-metadata/blob/77699137f102acd5a6a99066bd25e1d8d9183578/atlascope/atlascopify/atlascopify-detroit.py#L50)` is the name of the function that kicks everything off in `atlascopify-detroit.py`, but substantively, we are downloading a cloud-optimized GeoTIFF.)
+Now, you're ready to---in the parlance of `atlascopify-detroit.py`---"rip it." ([rip_it](https://github.com/WSULib/detroit-atlascope-metadata/blob/77699137f102acd5a6a99066bd25e1d8d9183578/atlascope/atlascopify/atlascopify-detroit.py#L50) is the name of the function that kicks everything off in `atlascopify-detroit.py`, but substantively, we are downloading a cloud-optimized GeoTIFF.)
 
 From inside the `processing` directory (for me, it's called `detroit`), do:
 
@@ -116,8 +116,8 @@ Here, we pass the `--identifier` [switch](https://en.wikipedia.org/wiki/Command-
 In this first step, we are doing a few important things:
 
 1. [Creating a directory structure](https://github.com/WSULib/detroit-atlascope-metadata/blob/77699137f102acd5a6a99066bd25e1d8d9183578/atlascope/atlascopify/atlascopify-detroit.py#L339) for processing the atlas; specifically, we make
-  1. an `output/` directory, which contains everything we will ship to Wasabi
-  2. a `tmp/` directory, which contains stuff that is generated during processing, but does not need to be shipped to Wasabi
+   1. an `output/` directory, which contains everything we will ship to Wasabi
+   2. a `tmp/` directory, which contains stuff that is generated during processing, but does not need to be shipped to Wasabi
 2. [Downloading the cloud-optimized GeoTIFF](https://github.com/WSULib/detroit-atlascope-metadata/blob/77699137f102acd5a6a99066bd25e1d8d9183578/atlascope/atlascopify/atlascopify-detroit.py#L66) (COG) from OldInsuranceMaps.net
 3. [Creating a boilerplate `tileset.json` file](https://github.com/WSULib/detroit-atlascope-metadata/blob/77699137f102acd5a6a99066bd25e1d8d9183578/atlascope/atlascopify/atlascopify-detroit.py#L274) (which we'll automatically populate with atlas-specific metadata in a later step)
 
